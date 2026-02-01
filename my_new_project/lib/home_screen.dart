@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_new_project/nav_bar_icon.dart';
 import 'package:my_new_project/tabs/favorite/favorite_tab.dart';
-import 'package:my_new_project/tabs/home/home_tab.dart';
 import 'package:my_new_project/tabs/profile/profile_tab.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -13,7 +12,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentindex = 0;
-  List<Widget> tabs = [HomeTab(), favoriteTab(), ProfileTab()];
+  List<Widget> tabs = [HomeTabItem(), favoriteTab(), ProfileTab()];
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +48,14 @@ class _HomeScreenState extends State<HomeScreen> {
         onPressed: () {},
         child: Icon(Icons.add, size: 28),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
     );
+  }
+}
+
+class HomeTabItem extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // Replace with your actual home tab content
+    return Center(child: Text('Home Tab'));
   }
 }

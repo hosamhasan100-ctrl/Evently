@@ -10,6 +10,7 @@ class AppTheme {
   static const Color backgroundDark = Color(0xFF000F30);
 
   static ThemeData lightTheme = ThemeData(
+    primaryColor: primarylight,
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: white,
       selectedItemColor: primarylight,
@@ -21,6 +22,25 @@ class AppTheme {
       foregroundColor: white,
       shape: CircleBorder(),
     ),
+    textTheme: TextTheme(
+      titleLarge: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+        color: black,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: black,
+      ),
+      titleSmall: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: grey,
+      ),
+    ),
   );
   static ThemeData darkTheme = ThemeData();
+
+  static get primarycolor => null;
 }
