@@ -4,6 +4,7 @@ class AppTheme {
   static const Color primarylight = Color(0xFF0E3A99);
   static const Color primaryDark = Color(0xFF457AED);
   static const Color white = Color(0xFFFFFFFF);
+  static const Color offwhite = Color(0xfff0f0f0);
   static const Color black = Color(0xFF1C1C1C);
   static const Color grey = Color(0xFF686868);
   static const Color backgroundlight = Color(0xFFF4F7FF);
@@ -21,6 +22,23 @@ class AppTheme {
       backgroundColor: primarylight,
       foregroundColor: white,
       shape: CircleBorder(),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: white,
+      hintStyle: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: grey,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: offwhite),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: offwhite),
+      ),
     ),
     textTheme: TextTheme(
       titleLarge: TextStyle(

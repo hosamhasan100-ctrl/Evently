@@ -3,6 +3,8 @@ import 'package:my_new_project/tabs/home/home_header.dart';
 import 'package:my_new_project/widgets/event_item.dart';
 
 class HomeTab extends StatelessWidget {
+  const HomeTab({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Column(

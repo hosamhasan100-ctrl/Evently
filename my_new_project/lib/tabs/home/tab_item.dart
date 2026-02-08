@@ -5,7 +5,12 @@ class TabItem extends StatelessWidget {
   String label;
   IconData icon;
   final bool isSelected;
-  TabItem({required this.label, required this.icon, required this.isSelected});
+  TabItem({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.isSelected,
+  });
   @override
   Widget build(BuildContext context) {
     Color primaryColor = Theme.of(context).primaryColor;

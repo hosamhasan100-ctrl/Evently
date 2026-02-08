@@ -6,6 +6,8 @@ import 'package:my_new_project/tabs/profile/profile_tab.dart';
 class HomeScreen extends StatefulWidget {
   static const String routeName = '/home';
 
+  const HomeScreen({super.key});
+
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -17,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: tabs[currentindex],
+      body: SafeArea(child: tabs[currentindex]),
       bottomNavigationBar: BottomNavigationBar(
         elevation: 0,
         currentIndex: currentindex,
@@ -53,6 +55,8 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class HomeTabItem extends StatelessWidget {
+  const HomeTabItem({super.key});
+
   @override
   Widget build(BuildContext context) {
     // Replace with your actual home tab content

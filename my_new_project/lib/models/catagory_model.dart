@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 
 class CatagoryModel extends StatelessWidget {
   const CatagoryModel({super.key});
