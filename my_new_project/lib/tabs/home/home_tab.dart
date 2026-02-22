@@ -7,18 +7,48 @@ class HomeTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<Map<String, String>> eventsData = [
+      {
+        'image': 'birthday',
+        'title': 'This is a Birthday Party',
+        'day': '21',
+        'month': 'Jan',
+      },
+      {
+        'image': 'meeting',
+        'title': 'Meeting for Updating Development',
+        'day': '22',
+        'month': 'Jan',
+      },
+      {
+        'image': 'exhibition',
+        'title': 'Discover unique exhibitions and talents',
+        'day': '23',
+        'month': 'Jan',
+      },
+    ];
+
     return Column(
       children: [
-        HomeHeader(),
+        const HomeHeader(),
+
         Expanded(
           child: ListView.separated(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            itemBuilder: (_, index) => EventItem(),
-            separatorBuilder: (_, _) => SizedBox(height: 16),
-            itemCount: 10,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+
+            itemCount: eventsData.length,
+
+            separatorBuilder: (_, _) => const SizedBox(height: 16),
+            itemBuilder: (context, index) {
+              return EventItem(
+                imageName: eventsData[index]['image']!,
+                title: eventsData[index]['title']!,
+                dateDay: eventsData[index]['day']!,
+                dateMonth: eventsData[index]['month']!,
+              );
+            },
           ),
         ),
-        // Your home tab content here
       ],
     );
   }

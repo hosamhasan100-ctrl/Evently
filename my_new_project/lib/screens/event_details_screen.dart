@@ -30,12 +30,11 @@ class EventDetailsScreen extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
-          // أيقونة التعديل (Edit SVG)
           IconButton(
             icon: SvgPicture.asset('assets/images/edit.svg'),
             onPressed: () {},
           ),
-          // أيقونة المسح (Delete SVG)
+
           IconButton(
             icon: SvgPicture.asset('assets/images/delete.svg'),
             onPressed: () {},

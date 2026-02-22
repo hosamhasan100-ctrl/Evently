@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:my_new_project/app_theme.dart';
-import 'package:my_new_project/home_screen.dart';
+import 'package:my_new_project/screens/home_screen.dart';
+import 'package:my_new_project/screens/splash_screen.dart';
 
 void main() {
-  runApp(EventlyApp());
+  runApp(const EventlyApp());
 }
 
 class EventlyApp extends StatelessWidget {
@@ -13,8 +14,14 @@ class EventlyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      routes: {HomeScreen.routeName: (_) => HomeScreen()},
-      initialRoute: HomeScreen.routeName,
+
+      routes: {
+        SplashScreen.routeName: (_) => const SplashScreen(),
+        HomeScreen.routeName: (_) => const HomeScreen(),
+      },
+
+      initialRoute: SplashScreen.routeName,
+
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.light,

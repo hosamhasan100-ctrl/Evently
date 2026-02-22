@@ -1,10 +1,12 @@
+// TODO Implement this library.
 import 'package:flutter/material.dart';
 import 'package:my_new_project/nav_bar_icon.dart';
 import 'package:my_new_project/tabs/favorite/favorite_tab.dart';
+import 'package:my_new_project/tabs/home/home_tab.dart';
 import 'package:my_new_project/tabs/profile/profile_tab.dart';
 
 class HomeScreen extends StatefulWidget {
-  static const String routeName = '/home';
+  static const String routeName = 'home';
 
   const HomeScreen({super.key});
 
@@ -14,7 +16,12 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentindex = 0;
-  List<Widget> tabs = [HomeTabItem(), favoriteTab(), ProfileTab()];
+
+  List<Widget> tabs = [
+    const HomeTab(),
+    const FavoriteTab(),
+    const ProfileTab(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +31,10 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         currentIndex: currentindex,
         onTap: (index) {
-          currentindex = index;
-          setState(() {});
+          setState(() {
+            currentindex = index;
+          });
         },
-
         items: [
           BottomNavigationBarItem(
             label: 'Home',
@@ -48,18 +55,8 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {},
-        child: Icon(Icons.add, size: 28),
+        child: const Icon(Icons.add, size: 28),
       ),
     );
-  }
-}
-
-class HomeTabItem extends StatelessWidget {
-  const HomeTabItem({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // Replace with your actual home tab content
-    return Center(child: Text('Home Tab'));
   }
 }

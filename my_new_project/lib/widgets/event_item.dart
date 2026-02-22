@@ -2,7 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:my_new_project/app_theme.dart';
 
 class EventItem extends StatelessWidget {
-  const EventItem({super.key});
+  final String imageName;
+  final String title;
+  final String dateDay;
+  final String dateMonth;
+
+  const EventItem({
+    super.key,
+    required this.imageName,
+    required this.title,
+    required this.dateDay,
+    required this.dateMonth,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,25 +26,38 @@ class EventItem extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
-            'assets/images/sport.png',
+            'assets/images/$imageName.png',
             height: screenSize.height * 0.23,
             width: double.infinity,
             fit: BoxFit.fill,
           ),
         ),
+
         Container(
           margin: const EdgeInsets.all(8),
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: AppTheme.backgroundlight,
+            color: AppTheme.backgroundlight.withOpacity(0.9),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Text(
-            '21 Jan',
-            style: textTheme.titleMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-              color: primaryColor,
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                dateDay,
+                style: textTheme.titleMedium!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: primaryColor,
+                ),
+              ),
+              Text(
+                dateMonth,
+                style: textTheme.titleSmall!.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: primaryColor,
+                ),
+              ),
+            ],
           ),
         ),
 
@@ -51,13 +75,16 @@ class EventItem extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'This is a Birthday Party ',
+                    title,
                     style: textTheme.titleSmall!.copyWith(
                       color: AppTheme.black,
+                      fontWeight: FontWeight.bold,
                     ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
 
                 Icon(Icons.favorite_outline, color: primaryColor),
               ],
