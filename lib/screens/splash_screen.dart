@@ -15,9 +15,8 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    // مؤقت لمدة 3 ثواني للانتقال لشاشة الهوم
+
     Timer(const Duration(seconds: 3), () {
-      // بننادي الـ routeName اللي عرفناه في الـ HomeScreen
       Navigator.pushReplacementNamed(context, home2.HomeScreen.routeName);
     });
   }
@@ -30,7 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
         children: [
           Center(
             child: Image.asset(
-              'assets/images/splash_logo.png', // تأكد من وجود الصورة في الـ assets
+              'assets/images/splash_logo.png',
               width: MediaQuery.of(context).size.width * 0.45,
             ),
           ),
