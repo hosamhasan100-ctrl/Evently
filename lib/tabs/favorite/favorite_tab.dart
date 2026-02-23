@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:my_new_project/widgets/default_text_form_field.dart';
-import 'package:my_new_project/widgets/event_item.dart';
+import 'package:evently_app/widgets/default_text_form_field.dart';
+import 'package:evently_app/widgets/event_item.dart';
 
 class FavoriteTab extends StatelessWidget {
   const FavoriteTab({super.key});

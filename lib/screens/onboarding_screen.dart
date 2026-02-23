@@ -1,7 +1,7 @@
+import 'package:evently_app/screens/onboarding_item.dart';
 import 'package:flutter/material.dart';
-import 'onboarding_item.dart';
-import 'package:my_new_project/screens/home_screen.dart';
-import 'package:my_new_project/app_theme.dart';
+import 'package:evently_app/screens/login_screen.dart';
+// تأكد أن هذا هو المسار الوحيد لـ OnboardingItem
 
 class OnboardingScreen extends StatefulWidget {
   static const String routeName = 'onboarding';
@@ -19,61 +19,65 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: PageView(
-        controller: _pageController,
-        children: [
-          OnboardingItem(
-            imageName: 'group',
-            title: 'Find Events That Inspire You',
-            desc:
-                'Dive into a world of events crafted to fit your unique interests. Whether you’re into live music, art workshops, or professional networking.',
-            buttonText: 'Next',
-            isFirst: true,
-            isLast: false,
-            onNext: () => _moveNext(),
-            onBack: () {},
-          ),
+      body: SafeArea(
+        child: PageView(
+          controller: _pageController,
+          children: [
+            // الصفحة الأولى - صورة group.png
+            OnboardingItem(
+              imageName: 'group',
+              title: 'Find Events Near You',
+              desc:
+                  'Discover all the amazing events happening in your city with ease.',
+              buttonText: 'Next',
+              isFirst: true,
+              isLast: false,
+              onNext: _moveNext,
+              onBack: () {},
+            ),
 
-          OnboardingItem(
-            imageName: 'group_2',
-            title: 'Effortless Event Planning',
-            desc:
-                'Take the hassle out of organizing events with our all-in-one planning tools. From setting up invites and managing RSVPs to scheduling reminders.',
-            buttonText: 'Next',
-            isFirst: false,
-            isLast: false,
-            onNext: () => _moveNext(),
-            onBack: () => _moveBack(),
-          ),
+            // الصفحة الثانية - صورة group_2.png
+            OnboardingItem(
+              imageName: 'group_2',
+              title: 'Book Your Favorite Event',
+              desc:
+                  'Stay updated with your favorite events and book tickets quickly.',
+              buttonText: 'Next',
+              isFirst: false,
+              isLast: false,
+              onNext: _moveNext,
+              onBack: _moveBack,
+            ),
 
-          OnboardingItem(
-            imageName: 'social-media',
-            title: 'Connect with Friends & Share Moments',
-            desc:
-                'Make every event memorable by sharing the experience with others. Our platform lets you invite friends, keep everyone in the loop, and celebrate moments together.',
-            buttonText: 'Get started',
-            isFirst: false,
-            isLast: true,
-            onNext: () {
-              Navigator.pushReplacementNamed(context, HomeScreen.routeName);
-            },
-            onBack: () => _moveBack(),
-          ),
-        ],
+            // الصفحة الثالثة - صورة socialmedia.png
+            OnboardingItem(
+              imageName: 'socialmedia',
+              title: 'Stay Notified',
+              desc: 'Get personalized notifications so you never miss a beat.',
+              buttonText: 'Get Started',
+              isFirst: false,
+              isLast: true,
+              onNext: () {
+                Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+              },
+              onBack: _moveBack,
+            ),
+          ],
+        ),
       ),
     );
   }
 
   void _moveNext() {
     _pageController.nextPage(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
   }
 
   void _moveBack() {
     _pageController.previousPage(
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 500),
       curve: Curves.easeInOut,
     );
   }

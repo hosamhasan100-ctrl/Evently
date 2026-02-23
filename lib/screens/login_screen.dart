@@ -1,105 +1,182 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:my_new_project/app_theme.dart';
-import '../widgets/default_text_form_field.dart';
+import 'package:evently_app/app_theme.dart';
+import 'package:evently_app/screens/register_screen.dart';
+import 'package:evently_app/screens/home_screen.dart';
+import 'package:evently_app/screens/forget_password_screen.dart';
+import 'package:evently_app/widgets/default_text_form_field.dart';
 
 class LoginScreen extends StatelessWidget {
   static const String routeName = 'login';
 
+  const LoginScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
-    final Size screenSize = MediaQuery.of(context).size;
-    TextTheme textTheme = Theme.of(context).textTheme;
-    Color primaryColor = Theme.of(context).primaryColor;
-
     return Scaffold(
-      backgroundColor: AppTheme.white,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: screenSize.height * 0.1),
-              Image.asset(
-                'assets/images/eventlyblue.png',
-                height: screenSize.height * 0.23,
-                fit: BoxFit.contain,
-              ),
-              const SizedBox(height: 24),
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 40),
 
-              DefaultTextFormField(
-                hintText: 'Email',
-                prefixIconImageName: 'email',
-              ),
+                Image.asset(
+                  'assets/images/eventlyblue.png',
+                  height: 150,
+                  fit: BoxFit.contain,
+                ),
+                const SizedBox(height: 40),
 
-              const SizedBox(height: 16),
+                const DefaultTextFormField(
+                  hintText: 'Email',
+                  prefixIconImageName: 'email',
+                ),
+                const SizedBox(height: 16),
 
-              // حقل الباسورد
-              DefaultTextFormField(
-                hintText: 'Password',
-                prefixIconImageName: 'lock',
-                suffixIconImageName: 'eye',
-              ),
+                const DefaultTextFormField(
+                  hintText: 'Password',
+                  prefixIconImageName: 'password',
+                  suffixIconImageName: 'eye',
+                ),
 
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    "Forget Password?",
-                    style: textTheme.titleSmall!.copyWith(
-                      color: primaryColor,
-                      fontWeight: FontWeight.bold,
-                      decoration: TextDecoration.underline,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {
+                      Navigator.pushNamed(
+                        context,
+                        ForgetPasswordScreen.routeName,
+                      );
+                    },
+                    child: const Text(
+                      "Forget Password?",
+                      style: TextStyle(
+                        color: AppTheme.primarylight,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        decoration: TextDecoration.underline,
+                      ),
                     ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 16),
 
-              const SizedBox(height: 24),
-
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  minimumSize: Size(double.infinity, 55),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(
+                      context,
+                      HomeScreen.routeName,
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppTheme.primarylight,
+                    minimumSize: const Size(double.infinity, 56),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: const Text(
+                    "Login",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-                onPressed: () {},
-                child: Text(
-                  "Login",
-                  style: textTheme.titleMedium!.copyWith(color: Colors.white),
-                ),
-              ),
+                const SizedBox(height: 24),
 
-              const SizedBox(height: 16),
-              const Text("Or", style: TextStyle(color: Color(0xFF5669FF))),
-              const SizedBox(height: 16),
-              OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15),
-                  side: BorderSide(color: primaryColor),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                onPressed: () {},
-                child: Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset('assets/icons/google.svg', width: 24),
-                    const SizedBox(width: 12),
-                    Text(
-                      "Login with Google",
-                      style: textTheme.titleMedium!.copyWith(
-                        color: primaryColor,
+                    const Text(
+                      "Don’t have an account? ",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        Navigator.pushNamed(context, RegisterScreen.routeName);
+                      },
+                      child: const Text(
+                        "Create Account",
+                        style: TextStyle(
+                          color: AppTheme.primarylight,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          decoration: TextDecoration.underline,
+                        ),
                       ),
                     ),
                   ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 24),
+
+                const Row(
+                  children: [
+                    Expanded(child: Divider(thickness: 1, endIndent: 15)),
+                    Text(
+                      "Or",
+                      style: TextStyle(
+                        color: AppTheme.primarylight,
+                        fontSize: 16,
+                      ),
+                    ),
+                    Expanded(child: Divider(thickness: 1, indent: 15)),
+                  ],
+                ),
+                const SizedBox(height: 24),
+
+                OutlinedButton(
+                  onPressed: () {},
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    minimumSize: const Size(double.infinity, 56),
+                    side: const BorderSide(
+                      color: AppTheme.primarylight,
+                      width: 1.5,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SvgPicture.asset(
+                        'assets/icons/icongoogle.svg',
+                        height: 24,
+                        width: 24,
+
+                        placeholderBuilder: (BuildContext context) =>
+                            const SizedBox(
+                              height: 24,
+                              width: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                      ),
+                      const SizedBox(width: 12),
+                      const Text(
+                        "Login with Google",
+                        style: TextStyle(
+                          color: AppTheme.primarylight,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 40),
+              ],
+            ),
           ),
         ),
       ),

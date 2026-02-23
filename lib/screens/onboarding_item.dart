@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_new_project/app_theme.dart';
+import 'package:evently_app/app_theme.dart';
 
 class OnboardingItem extends StatelessWidget {
   final String imageName;

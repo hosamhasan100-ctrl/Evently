@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:evently_app/app_theme.dart';
 
 class EventDetailsScreen extends StatelessWidget {
+  static const String routeName = 'eventDetails';
+
   const EventDetailsScreen({super.key});
 
   @override
@@ -11,32 +14,28 @@ class EventDetailsScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-
         leading: IconButton(
           icon: SvgPicture.asset(
-            'assets/images/back_arrow.svg',
-            colorFilter: ColorFilter.mode(
-              Theme.of(context).primaryColor,
+            'assets/icons/back_arrow.svg',
+            colorFilter: const ColorFilter.mode(
+              AppTheme.primarylight,
               BlendMode.srcIn,
             ),
           ),
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text(
+        title: const Text(
           'Event Details',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            color: Theme.of(context).primaryColor,
-          ),
+          style: TextStyle(color: AppTheme.primarylight),
         ),
         centerTitle: true,
         actions: [
           IconButton(
-            icon: SvgPicture.asset('assets/images/edit.svg'),
+            icon: SvgPicture.asset('assets/icons/edit.svg'),
             onPressed: () {},
           ),
-
           IconButton(
-            icon: SvgPicture.asset('assets/images/delete.svg'),
+            icon: SvgPicture.asset('assets/icons/delete.svg'),
             onPressed: () {},
           ),
         ],
@@ -46,55 +45,64 @@ class EventDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // صورة الـ Event
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Image.asset(
-                'assets/images/sport.png',
+                'assets/images/birthday.png',
                 width: double.infinity,
                 height: 230,
                 fit: BoxFit.cover,
               ),
             ),
-
             const SizedBox(height: 20),
 
-            Text(
-              'We’re going to play football',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            // العنوان
+            const Text(
+              'This is a Birthday Party',
+              style: TextStyle(
+                fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: Theme.of(context).primaryColor,
+                color: AppTheme.primarylight,
               ),
             ),
-
             const SizedBox(height: 16),
 
+            // كارت التاريخ (زي فيجما)
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: Theme.of(context).primaryColor),
+                border: Border.all(color: AppTheme.primarylight),
               ),
               child: Row(
                 children: [
-                  SvgPicture.asset(
-                    'assets/images/calendar.svg',
-                    colorFilter: ColorFilter.mode(
-                      Theme.of(context).primaryColor,
-                      BlendMode.srcIn,
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primarylight.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: SvgPicture.asset(
+                      'assets/icons/calendar.svg',
+                      colorFilter: const ColorFilter.mode(
+                        AppTheme.primarylight,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Column(
+                  const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '21 January',
-                        style: Theme.of(context).textTheme.titleMedium,
+                        '21 January 2024',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
-                      Text(
-                        '12:12 PM',
-                        style: Theme.of(context).textTheme.titleSmall,
-                      ),
+                      Text('12:00 PM', style: TextStyle(color: Colors.grey)),
                     ],
                   ),
                 ],
@@ -103,18 +111,19 @@ class EventDetailsScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            Text(
+            // الوصف
+            const Text(
               'Description',
-              style: Theme.of(
-                context,
-              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            Text(
+            const Text(
               'Lorem ipsum dolor sit amet consectetur. Vulputate eleifend suscipit eget neque senectus a. Nulla at non malesuada odio duis lectus amet nisi sit.',
-              style: Theme.of(
-                context,
-              ).textTheme.titleSmall?.copyWith(color: Colors.black87),
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.black87,
+                height: 1.5,
+              ),
             ),
           ],
         ),

@@ -1,19 +1,10 @@
 import 'package:flutter/material.dart';
 
-class CatagoryModel extends StatelessWidget {
-  const CatagoryModel({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container();
-  }
-}
-
 class CategoryModel {
-  String id;
-  String name;
-  IconData icon;
-  String imageName;
+  final String id;
+  final String name;
+  final IconData icon;
+  final String imageName;
 
   CategoryModel({
     required this.id,
@@ -22,6 +13,7 @@ class CategoryModel {
     required this.imageName,
   });
 
+  // قائمة التصنيفات
   static List<CategoryModel> categories = [
     CategoryModel(
       id: '1',
@@ -36,28 +28,28 @@ class CategoryModel {
       imageName: 'birthday',
     ),
     CategoryModel(
-      id: '1',
-      name: 'Sport',
-      icon: Icons.sports_basketball_outlined,
-      imageName: 'sport',
+      id: '3',
+      name: 'Meeting',
+      icon: Icons.business_center_outlined,
+      imageName: 'meeting',
     ),
     CategoryModel(
-      id: '2',
-      name: 'Birthday',
-      icon: Icons.cake_outlined,
-      imageName: 'birthday',
+      id: '4',
+      name: 'Gaming',
+      icon: Icons.videogame_asset_outlined,
+      imageName: 'gaming',
     ),
     CategoryModel(
-      id: '1',
-      name: 'Sport',
-      icon: Icons.sports_basketball_outlined,
-      imageName: 'sport',
+      id: '5',
+      name: 'Eating',
+      icon: Icons.restaurant_outlined,
+      imageName: 'eating',
     ),
     CategoryModel(
-      id: '2',
-      name: 'Birthday',
-      icon: Icons.cake_outlined,
-      imageName: 'birthday',
+      id: '6',
+      name: 'Holiday',
+      icon: Icons.beach_access_outlined,
+      imageName: 'holiday',
     ),
   ];
 }
