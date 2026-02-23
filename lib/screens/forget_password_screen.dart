@@ -37,7 +37,6 @@ class ForgetPasswordScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              // الصورة التوضيحية
               Image.asset(
                 'assets/images/changesetting.png',
                 height: screenSize.height * 0.40,

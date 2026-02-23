@@ -13,7 +13,7 @@ class RegisterScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.transparent, // خليته شفاف تماماً
+        backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         title: const Text("Register", style: TextStyle(color: Colors.black)),
@@ -29,11 +29,10 @@ class RegisterScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 20),
-              // 1. اللوجو
+
               Image.asset('assets/images/eventlyblue.png', height: 120),
               const SizedBox(height: 30),
 
-              // 2. حقول الإدخال
               const DefaultTextFormField(
                 hintText: 'Name',
                 prefixIconImageName: 'profile',
@@ -60,11 +59,8 @@ class RegisterScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // 3. زرار Create Account الأساسي
               ElevatedButton(
-                onPressed: () {
-                  // Logic التسجيل
-                },
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primarylight,
                   minimumSize: const Size(double.infinity, 56),
@@ -84,7 +80,6 @@ class RegisterScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // 4. Already Have Account
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -108,11 +103,8 @@ class RegisterScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
 
-              // 5. زرار جوجل (المعدل لضمان ظهور الأيقونة)
               OutlinedButton(
-                onPressed: () {
-                  // Logic جوجل
-                },
+                onPressed: () {},
                 style: OutlinedButton.styleFrom(
                   backgroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 56),
@@ -134,7 +126,7 @@ class RegisterScreen extends StatelessWidget {
                       height: 24,
                       width: 24,
                       fit: BoxFit.contain,
-                      // الحل السحري لضمان الرندر
+
                       placeholderBuilder: (context) => const SizedBox(
                         height: 24,
                         width: 24,

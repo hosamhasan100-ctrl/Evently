@@ -3,13 +3,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class NavBarIcon extends StatelessWidget {
   final String imageName;
-  final Color? color; // إضافة خاصية اللون
+  final Color? color;
 
-  const NavBarIcon({
-    super.key,
-    required this.imageName,
-    this.color, // اختيارية
-  });
+  const NavBarIcon({super.key, required this.imageName, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +14,7 @@ class NavBarIcon extends StatelessWidget {
       height: 24,
       width: 24,
       fit: BoxFit.scaleDown,
-      // دي الطريقة الصح لتغيير لون الـ SVG في الإصدارات الجديدة
+
       colorFilter: color != null
           ? ColorFilter.mode(color!, BlendMode.srcIn)
           : null,

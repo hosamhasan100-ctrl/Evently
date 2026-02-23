@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:evently_app/tabs/home/home_header.dart';
 import 'package:evently_app/widgets/event_item.dart';
 
-// نصيحة: اعمل Model للايفنت في ملف منفصل
 class EventModel {
   String image, title, day, month, category;
   EventModel({
@@ -24,7 +23,6 @@ class HomeTab extends StatefulWidget {
 class _HomeTabState extends State<HomeTab> {
   String selectedCategory = 'All';
 
-  // قائمة البيانات باستخدام الـ Model
   final List<EventModel> allEvents = [
     EventModel(
       image: 'birthday',
@@ -58,7 +56,6 @@ class _HomeTabState extends State<HomeTab> {
 
   @override
   Widget build(BuildContext context) {
-    // عملية الفلترة
     List<EventModel> filteredEvents = selectedCategory == 'All'
         ? allEvents
         : allEvents
@@ -99,7 +96,6 @@ class _HomeTabState extends State<HomeTab> {
     );
   }
 
-  // ويدجت بسيطة لو مفيش بيانات
   Widget _buildEmptyState() {
     return Center(
       child: Column(

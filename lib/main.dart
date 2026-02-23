@@ -23,10 +23,8 @@ class EventlyApp extends StatelessWidget {
       title: 'Evently',
       initialRoute: SplashScreen.routeName,
       routes: {
-        // شلنا كلمة const من هنا عشان دي اللي كانت عاملة المشكلة
         SplashScreen.routeName: (_) => SplashScreen(),
 
-        // تأكد إن OnboardingLight موجودة عندك في الـ screens
         OnboardingLight.routeName: (_) => const OnboardingLight(),
 
         OnboardingScreen.routeName: (_) => const OnboardingScreen(),

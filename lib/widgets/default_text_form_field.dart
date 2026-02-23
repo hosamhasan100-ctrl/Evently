@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:evently_app/app_theme.dart';
 
 class DefaultTextFormField extends StatelessWidget {
-  final String hintText; // خليتها final عشان الـ Best Practices
+  final String hintText;
   final TextEditingController? controller;
   final void Function(String)? onChanged;
   final String? Function(String?)? validator;
@@ -26,12 +26,11 @@ class DefaultTextFormField extends StatelessWidget {
       controller: controller,
       onChanged: onChanged,
       validator: validator,
-      cursorColor: AppTheme.primarylight, // لون المؤشر
+      cursorColor: AppTheme.primarylight,
       decoration: InputDecoration(
         hintText: hintText,
         hintStyle: const TextStyle(color: Colors.grey, fontSize: 16),
 
-        // تحسين الـ Prefix Icon
         prefixIcon: prefixIconImageName == null
             ? null
             : Padding(
@@ -45,7 +44,6 @@ class DefaultTextFormField extends StatelessWidget {
                 ),
               ),
 
-        // تحسين الـ Suffix Icon
         suffixIcon: suffixIconImageName == null
             ? null
             : Padding(
@@ -59,7 +57,6 @@ class DefaultTextFormField extends StatelessWidget {
                 ),
               ),
 
-        // شكل الحقل (Borders)
         border: _buildBorder(Colors.grey),
         enabledBorder: _buildBorder(Colors.grey),
         focusedBorder: _buildBorder(AppTheme.primarylight),
@@ -74,7 +71,6 @@ class DefaultTextFormField extends StatelessWidget {
     );
   }
 
-  // ميثود مساعدة لتوحيد شكل الـ Border
   OutlineInputBorder _buildBorder(Color color) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),

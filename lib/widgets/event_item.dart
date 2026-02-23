@@ -6,7 +6,7 @@ class EventItem extends StatelessWidget {
   final String title;
   final String dateDay;
   final String dateMonth;
-  final bool isFavorite; // إضافة حالة المفضل
+  final bool isFavorite;
 
   const EventItem({
     super.key,
@@ -14,7 +14,7 @@ class EventItem extends StatelessWidget {
     required this.title,
     required this.dateDay,
     required this.dateMonth,
-    this.isFavorite = false, // القيمة الافتراضية
+    this.isFavorite = false,
   });
 
   @override
@@ -24,7 +24,6 @@ class EventItem extends StatelessWidget {
     Color primaryColor = Theme.of(context).primaryColor;
 
     return Container(
-      // إضافة Shadow خفيف للكارت عشان يبرز عن الخلفية
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
@@ -37,25 +36,21 @@ class EventItem extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // الصورة الأساسية
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: Image.asset(
               'assets/images/$imageName.png',
               height: screenSize.height * 0.23,
               width: double.infinity,
-              fit: BoxFit.cover, // تغيير لـ cover لشكل أفضل
+              fit: BoxFit.cover,
             ),
           ),
 
-          // مربع التاريخ (أعلى اليسار)
           Container(
             margin: const EdgeInsets.all(12),
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: AppTheme.white.withOpacity(
-                0.85,
-              ), // استخدام أبيض صريح مع شفافية
+              color: AppTheme.white.withOpacity(0.85),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
@@ -80,7 +75,6 @@ class EventItem extends StatelessWidget {
             ),
           ),
 
-          // شريط العنوان (أسفل الكارت)
           Positioned(
             left: 12,
             right: 12,

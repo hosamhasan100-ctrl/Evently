@@ -1,7 +1,6 @@
 import 'package:evently_app/screens/onboarding_item.dart';
 import 'package:flutter/material.dart';
 import 'package:evently_app/screens/login_screen.dart';
-// تأكد أن هذا هو المسار الوحيد لـ OnboardingItem
 
 class OnboardingScreen extends StatefulWidget {
   static const String routeName = 'onboarding';
@@ -23,7 +22,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: PageView(
           controller: _pageController,
           children: [
-            // الصفحة الأولى - صورة group.png
             OnboardingItem(
               imageName: 'group',
               title: 'Find Events Near You',
@@ -36,7 +34,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               onBack: () {},
             ),
 
-            // الصفحة الثانية - صورة group_2.png
             OnboardingItem(
               imageName: 'group_2',
               title: 'Book Your Favorite Event',
@@ -49,7 +46,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               onBack: _moveBack,
             ),
 
-            // الصفحة الثالثة - صورة socialmedia.png
             OnboardingItem(
               imageName: 'socialmedia',
               title: 'Stay Notified',

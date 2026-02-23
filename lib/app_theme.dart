@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   static const Color primarylight = Color(0xFF5669FF);
-  static const Color primaryDark = Color(
-    0xFF101127,
-  ); // لون الـ Dark Mode الأساسي
+  static const Color primaryDark = Color(0xFF101127);
   static const Color white = Color(0xFFFFFFFF);
   static const Color offwhite = Color(0xfff0f0f0);
   static const Color black = Color(0xFF1C1C1C);
@@ -18,7 +16,6 @@ class AppTheme {
     primaryColor: primarylight,
     scaffoldBackgroundColor: backgroundlight,
 
-    // إعدادات الـ AppBar
     appBarTheme: const AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -31,18 +28,15 @@ class AppTheme {
       ),
     ),
 
-    // تعديل الـ Bottom Navigation ليناسب فيجما (الشريط الأزرق)
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor:
-          Colors.transparent, // شفاف عشان الـ BottomAppBar يظهر لونه
-      selectedItemColor: white, // الأيقونة المختارة بيضاء
-      unselectedItemColor: Color(0xFFBDBDBD), // غير المختارة رمادي فاتح
+      backgroundColor: Colors.transparent,
+      selectedItemColor: white,
+      unselectedItemColor: Color(0xFFBDBDBD),
       type: BottomNavigationBarType.fixed,
       showUnselectedLabels: true,
       elevation: 0,
     ),
 
-    // إعدادات الـ Floating Action Button (الزرار الزائد)
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
       backgroundColor: primarylight,
       foregroundColor: white,
@@ -50,7 +44,6 @@ class AppTheme {
       shape: CircleBorder(side: BorderSide(color: white, width: 4)),
     ),
 
-    // إعدادات مربعات الإدخال (Text Fields)
     inputDecorationTheme: InputDecorationThemeData(
       filled: true,
       fillColor: white,
@@ -61,7 +54,7 @@ class AppTheme {
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: grey), // الحواف العادية رمادي
+        borderSide: const BorderSide(color: grey),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
@@ -100,6 +93,5 @@ class AppTheme {
   static ThemeData darkTheme = ThemeData(
     primaryColor: primaryDark,
     scaffoldBackgroundColor: backgroundDark,
-    // تقدر تكمل باقي إعدادات الـ Dark Mode هنا بنفس المنطق
   );
 }

@@ -13,7 +13,6 @@ class CategoryModel {
     required this.imageName,
   });
 
-  // قائمة التصنيفات
   static List<CategoryModel> categories = [
     CategoryModel(
       id: '1',

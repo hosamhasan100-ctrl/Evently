@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:evently_app/screens/onboarding_light.dart'; // استورد شاشة اللغة
+import 'package:evently_app/screens/onboarding_light.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String routeName = 'splash';
@@ -13,7 +13,6 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
     Timer(const Duration(seconds: 3), () {
-      // 🎯 التعديل هنا: خليه يروح لـ OnboardingLight (اللي فيها beingcreative.png)
       Navigator.pushReplacementNamed(context, 'onboarding_light');
     });
   }
@@ -21,7 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white, // عشان تليق مع اللوجو
+      backgroundColor: Colors.white,
       body: Stack(
         children: [
           Center(
@@ -31,10 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 30.0),
-              child: Image.asset(
-                'assets/images/route_logo.png', // تأكد إن الصورة دي موجودة بالاسم ده
-                height: 50,
-              ),
+              child: Image.asset('assets/images/route_logo.png', height: 50),
             ),
           ),
         ],

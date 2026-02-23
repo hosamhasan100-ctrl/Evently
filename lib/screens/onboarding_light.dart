@@ -140,8 +140,8 @@ class OnboardingLight extends StatelessWidget {
           ),
           child: Row(
             children: [
-              _buildThemeIcon(Icons.wb_sunny, true), // شمس مختارة
-              _buildThemeIcon(Icons.nightlight_round, false), // قمر
+              _buildThemeIcon(Icons.wb_sunny, true),
+              _buildThemeIcon(Icons.nightlight_round, false),
             ],
           ),
         ),

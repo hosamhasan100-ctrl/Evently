@@ -16,7 +16,6 @@ class _HomeHeaderState extends State<HomeHeader> {
 
   @override
   Widget build(BuildContext context) {
-    // افترضنا هنا إن الـ Header محطوط جوه Container أزرق أو الـ Theme مهيأ لده
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Padding(
@@ -38,27 +37,25 @@ class _HomeHeaderState extends State<HomeHeader> {
           ),
           const SizedBox(height: 20),
 
-          // شريط الـ Tabs
           SizedBox(
-            height: 50, // تحديد طول معين للـ TabBar
+            height: 50,
             child: DefaultTabController(
               length: CategoryModel.categories.length + 1,
               child: TabBar(
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
                 dividerColor: Colors.transparent,
-                indicatorColor: Colors.transparent, // بنشيل الخط اللي تحت
+                indicatorColor: Colors.transparent,
                 labelPadding: const EdgeInsets.only(right: 12),
                 onTap: (index) {
                   if (selectedIndex == index) {
-                    return; // عشان ميعملش ريلود لو داس على نفس الـ Tab
+                    return;
                   }
 
                   setState(() {
                     selectedIndex = index;
                   });
 
-                  // الفلترة
                   String categoryName = (index == 0)
                       ? 'All'
                       : CategoryModel.categories[index - 1].name;

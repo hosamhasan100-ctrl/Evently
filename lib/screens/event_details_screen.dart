@@ -45,7 +45,6 @@ class EventDetailsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // صورة الـ Event
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Image.asset(
@@ -57,7 +56,6 @@ class EventDetailsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // العنوان
             const Text(
               'This is a Birthday Party',
               style: TextStyle(
@@ -68,7 +66,6 @@ class EventDetailsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // كارت التاريخ (زي فيجما)
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
@@ -111,7 +108,6 @@ class EventDetailsScreen extends StatelessWidget {
 
             const SizedBox(height: 20),
 
-            // الوصف
             const Text(
               'Description',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

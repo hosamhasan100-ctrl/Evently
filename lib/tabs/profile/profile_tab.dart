@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:evently_app/models/language_model.dart';
-import 'package:evently_app/screens/login_screen.dart'; // عشان زرار الـ Logout
+import 'package:evently_app/screens/login_screen.dart';
 
 class ProfileTab extends StatelessWidget {
   const ProfileTab({super.key});
@@ -10,11 +10,9 @@ class ProfileTab extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
     Color primaryColor = Theme.of(context).primaryColor;
 
-    // استخدمنا SingleChildScrollView عشان نمنع الـ Overflow والـ White Screen
     return SingleChildScrollView(
       child: Column(
         children: [
-          // الـ Header الأزرق
           Container(
             height: MediaQuery.of(context).size.height * 0.25,
             padding: const EdgeInsets.only(top: 40, left: 16, right: 16),
@@ -33,7 +31,7 @@ class ProfileTab extends StatelessWidget {
                   ),
                   child: CircleAvatar(
                     backgroundColor: Colors.white,
-                    radius: 40, // صغرنا الحجم شوية عشان التنسيق
+                    radius: 40,
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Image.asset('assets/images/route_logo.png'),
@@ -74,7 +72,6 @@ class ProfileTab extends StatelessWidget {
               children: [
                 const SizedBox(height: 16),
 
-                // Dark Mode Toggle
                 _buildProfileItem(
                   child: SwitchListTile(
                     contentPadding: EdgeInsets.zero,
@@ -87,7 +84,6 @@ class ProfileTab extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // Language Selector
                 _buildProfileItem(
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
@@ -119,21 +115,17 @@ class ProfileTab extends StatelessWidget {
                   ),
                 ),
 
-                // بدل الـ Spacer استخدمنا SizedBox كبير شوية عشان يدفع الزرار لتحت
                 const SizedBox(height: 150),
 
-                // زرار الـ Logout
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor:
-                        Colors.red, // تأكد إن AppTheme.red معرف عندك
+                    backgroundColor: Colors.red,
                     minimumSize: const Size(double.infinity, 56),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
                   onPressed: () {
-                    // الرجوع لشاشة الـ Login
                     Navigator.pushReplacementNamed(
                       context,
                       LoginScreen.routeName,
@@ -165,10 +157,7 @@ class ProfileTab extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: const Color(0xFF5669FF),
-          width: 1.5,
-        ), // لون افتراضي لو AppTheme فيه مشكلة
+        border: Border.all(color: const Color(0xFF5669FF), width: 1.5),
       ),
       child: child,
     );
