@@ -9,6 +9,8 @@ class DefaultTextFormField extends StatelessWidget {
   final String? Function(String?)? validator;
   final String? prefixIconImageName;
   final String? suffixIconImageName;
+  final bool isPassword;
+  final TextInputType? keyboardType;
 
   const DefaultTextFormField({
     super.key,
@@ -18,6 +20,8 @@ class DefaultTextFormField extends StatelessWidget {
     this.validator,
     this.prefixIconImageName,
     this.suffixIconImageName,
+    this.isPassword = false,
+    this.keyboardType,
   });
 
   @override
@@ -26,6 +30,8 @@ class DefaultTextFormField extends StatelessWidget {
       controller: controller,
       onChanged: onChanged,
       validator: validator,
+      obscureText: isPassword,
+      keyboardType: keyboardType,
       cursorColor: AppTheme.primarylight,
       decoration: InputDecoration(
         hintText: hintText,
